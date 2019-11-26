@@ -9,15 +9,5 @@
 7.  Do the same again for the “Private Key” that was revealed when you expanded “Apple Development Push Services” ensuring you save it as apns-dev-key.p12 file.
 8.  These files now need to be converted to the PEM format by executing this command from the terminal:
 ```bash
-openssl pkcs12 -clcerts -nokeys -out apns-dev-cert.pem -in apns-dev-cert.p12
-openssl pkcs12 -nocerts -out apns-dev-key.pem -in apns-dev-key.p12
+openssl pkcs12 -in apns-dev-cert.p12 -out apns-dev-cert.pem -nodes -clcerts
 ```
-9.  If you wish to remove the passphrase, either do not set one when exporting/converting or execute:
-```bash
-openssl rsa -in apns-dev-key.pem -out apns-dev-key-noenc.pem
-```
-10. Finally, you need to combine the key and cert files into a apns-dev.pem file we will use when connecting to APNS:
-```bash
-cat apns-dev-cert.pem apns-dev-key-noenc.pem > apns-dev.pem
-```
-
